@@ -31,24 +31,18 @@ message(
 
   Have fun!"
 )
+kira_review_folder = File.join(ENV.fetch("CI_PROJECT_DIR"), "kira_review")
 
-# Can only warn:
-danger.import_dangerfile(path: "/danger/danger-stages/optional/")
+def import_dangerfile_if_exists(env_var_name, folder)
+  localfile = ENV.fetch(env_var_name, "").strip
+  return if localfile.empty?
 
-# Local checks (can both `warn` and `fail` pipeline):
-localfile = ENV.fetch("DANGER_LOCALFILE", "").strip()
-unless localfile.empty?
-  absolute_path = File.join(ENV.fetch("CI_PROJECT_DIR"), localfile)
-  puts "Found local Dangerfile: #{ localfile }"
+  absolute_path = File.join(folder, localfile)
+  puts "Found local Dangerfile: #{localfile}"
   danger.import_dangerfile(path: absolute_path)
 end
 
-# Platform specific files (can both `warn` and `fail` pipeline):
-ENV.fetch("DANGER_PLATFORMS", "").split(",").each { |platform|
-  danger.import_dangerfile(
-    path: "/danger/danger-platforms/#{platform.strip()}/"
-  )
-}
-
-# Critical checks, fail only:
-danger.import_dangerfile(path: "/danger/danger-stages/critical/")
+# Импорт всех Dangerfile
+import_dangerfile_if_exists("DANGER_DJANGO_LOCALFILE", kira_review_folder)
+import_dangerfile_if_exists("DANGER_WARN_LOCALFILE", kira_review_folder)
+import_dangerfile_if_exists("DANGER_CRIT_LOCALFILE", kira_review_folder)
