@@ -16,20 +16,23 @@
 
 # Welcome message:
 message(
-  "Before getting a real human to review your code I am here to help you.
+  "Прежде чем твой код посмотрит живой человек, я тут, чтобы помочь тебе.
 
-  Make sure that you are familiar with our [merge request workflow](https://wemake.services/meta/rsdp/creating-merge-requests).
+  Убедись, что ты ознакомился с принятым в команде [код-стайлом](https://git.samoletgroup.ru/bu_samolet_plus/commercial_block/website_samolet_ru/smltru-django-backend-style-guide)
+  и процессом работы с [мерж-реквестами](https://wiki.samoletgroup.ru/spaces/SMLTRU/pages/139111483/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0+%D0%B8+%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA+%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D0%BE%D0%B2+samolet.ru).
 
-  Long story short, you will need to fix critical issues, otherwise your CI build will not pass. Warnings are also required to be fixed, but there are some exceptions when it is fine to leave them as-is.
+  Если кратко:
+  - Критические ошибки надо обязательно исправить, иначе CI не пропустит
+  - Предупреждения тоже нужно править, но есть редкие исключения, когда можно оставить как есть
 
-  Reviewer must ask you about unfixed warnings if something is not clear.
+  Если ревьюер увидит неисправленные предупреждения, он спросит у тебя, почему они остались.
 
-  If you have any questions:
-  1. Read docs: https://github.com/wemake-services/kira-review
-  2. Ping your architect, ask right away
-  3. Create a bug, that something is not working / is not clear
+  Если возникнут вопросы:
+  1. Сначала почитай документацию: https://github.com/wemake-services/kira-review
+  2. Сразу пиши своему тим-лиду или старшему разработчику.
+  3. Обязательно дай знать, если что-то не работает или непонятно.
 
-  Have fun!"
+  Удачи!"
 )
 kira_review_folder = File.join(ENV.fetch("CI_PROJECT_DIR"), "kira_review")
 
@@ -42,7 +45,4 @@ def import_dangerfile_if_exists(env_var_name, folder)
   danger.import_dangerfile(path: absolute_path)
 end
 
-# Импорт всех Dangerfile
-import_dangerfile_if_exists("DANGER_DJANGO_LOCALFILE", kira_review_folder)
-import_dangerfile_if_exists("DANGER_WARN_LOCALFILE", kira_review_folder)
-import_dangerfile_if_exists("DANGER_CRIT_LOCALFILE", kira_review_folder)
+import_dangerfile_if_exists("DANGER_ENV", kira_review_folder)
